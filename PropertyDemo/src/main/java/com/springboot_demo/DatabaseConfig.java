@@ -1,0 +1,24 @@
+package com.springboot_demo;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.PropertySource;
+import org.springframework.stereotype.Component;
+
+@Component
+@PropertySource("classpath:db.properties")
+public class DatabaseConfig {
+
+	@Value("${db.url}")
+	private String url;
+	
+	@Value("${db.username}")
+	private String username;
+	
+	@Value("${db.password}")
+	private String password;
+	
+	public String getDbDetails() {
+		return "Db Url: " + url + "</br> Username: " + username;
+	}
+
+}
